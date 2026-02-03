@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brief & Conditions de Prestation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            color: #334155;
+        }
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .section-title {
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            color: #1e293b;
+        }
+        input, textarea, select {
+            border: 1px solid #cbd5e1;
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        .clause-box {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12">
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-3">Brief de Mission & Commande</h1>
+            <p class="text-lg text-slate-600">Complétez ce formulaire pour valider le contenu et lancer la prestation.</p>
+        </header>
+
+        <form id="briefForm" class="space-y-10">
+            <!-- Section 1: Identification -->
+            <div class="form-card p-6 md:p-10">
+                <h2 class="section-title text-lg">1. Identification du Projet</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Nom du Client / Entité</label>
+                        <input type="text" name="company" class="w-full p-3 rounded-lg" placeholder="Votre nom ou entreprise" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Titre du Support</label>
+                        <input type="text" name="project_name" class="w-full p-3 rounded-lg" placeholder="Ex: Flyer Promotionnel">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Contenu souhaité -->
+            <div class="form-card p-6 md:p-10">
+                <h2 class="section-title text-lg">2. Contenu du Visuel</h2>
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Accroche & Titres principaux</label>
+                        <textarea name="headlines" rows="2" class="w-full p-3 rounded-lg" placeholder="Le message que l'on doit voir en premier"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Informations détaillées (Corps de texte)</label>
+                        <textarea name="body_text" rows="5" class="w-full p-3 rounded-lg" placeholder="Description, offres, liste de services..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Informations de contact obligatoires</label>
+                        <input type="text" name="contact_info" class="w-full p-3 rounded-lg" placeholder="Téléphone, Site web, Adresse, Réseaux Sociaux">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Éléments graphiques à intégrer</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="assets" value="Logo HD"> <span>Logo (HD/Vectoriel)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="assets" value="Photos fournies"> <span>Photos spécifiques du client</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="assets" value="QR Code"> <span>QR Code</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50">
+                                <input type="checkbox" name="assets" value="Illustrations"> <span>Illustrations / Icônes</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Prix et Règlement (AJOUTÉE) -->
+            <div class="form-card p-6 md:p-10 bg-slate-50 border-blue-200">
+                <h2 class="section-title text-lg">3. Estimation & Règlement</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Tarif convenu (en €/FCFA/etc.)</label>
+                        <input type="text" name="price" class="w-full p-3 rounded-lg bg-white" placeholder="Ex: 150 €">
+                    </div>
+                    <div class="text-sm text-slate-500 pb-3 italic">
+                        Le montant total doit être validé avant le début des travaux.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Conditions & Contrat -->
+            <div class="form-card p-6 md:p-10 border-t-4 border-t-amber-400">
+                <h2 class="section-title text-lg">4. Clauses & Conditions de Prestation</h2>
+                
+                <div class="clause-box space-y-4 text-sm leading-relaxed text-slate-700">
+                    <p><strong>💰 Modalités de Paiement :</strong> Un acompte de 50% est requis pour valider la commande et débuter la prestation. Le reliquat (50%) est dû impérativement le jour de la livraison finale des fichiers.</p>
+                    
+                    <p><strong>✍️ Modifications :</strong> Le tarif inclut deux (2) séries de retouches sur le concept choisi. Toute modification supplémentaire fera l'objet d'une facturation complémentaire.</p>
+                    
+                    <p><strong>📁 Propriété :</strong> Les fichiers sources restent la propriété du prestataire jusqu'au paiement intégral de la facture. Seuls les fichiers exportés (PDF/JPG) sont fournis au client.</p>
+                    
+                    <p><strong>🕒 Délais :</strong> Le délai d'exécution commence à réception de l'acompte et de la totalité du contenu (textes et images). Tout retard de transmission décalera la livraison.</p>
+                </div>
+
+                <div class="mt-8">
+                    <label class="flex items-start space-x-3 p-4 bg-blue-50 border border-blue-200 rounded-lg cursor-pointer">
+                        <input type="checkbox" id="termsCheck" class="mt-1" required>
+                        <span class="text-sm text-blue-800 font-medium">
+                            Je confirme avoir pris connaissance des clauses ci-dessus et je valide le tarif et les informations de contenu fournis dans ce brief.
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action -->
+            <div class="flex flex-col items-center pb-12">
+                <button type="button" onclick="generateSummary()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 px-12 rounded-xl shadow-xl transition-all transform hover:-translate-y-1">
+                    Générer le récapitulatif de commande
+                </button>
+            </div>
+        </form>
+
+        <!-- Result Modal -->
+        <div id="modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-2xl max-w-2xl w-full p-8 shadow-2xl">
+                <h3 class="text-2xl font-bold mb-4 text-slate-900">Validation Finale</h3>
+                <p class="text-slate-600 mb-6 italic text-sm">Copiez ce texte pour l'envoyer par e-mail ou WhatsApp pour validation officielle.</p>
+                <div id="summaryContent" class="bg-slate-50 p-6 rounded-xl text-sm font-mono text-slate-800 max-h-96 overflow-y-auto whitespace-pre-wrap mb-6 border border-slate-200"></div>
+                <div class="flex flex-col sm:flex-row justify-end gap-4">
+                    <button onclick="closeModal()" class="px-6 py-3 text-slate-500 font-semibold hover:bg-slate-100 rounded-lg transition-colors">Modifier</button>
+                    <button onclick="copyToClipboard()" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700 shadow-lg shadow-blue-200">Copier le Brief Officiel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function generateSummary() {
+            const termsChecked = document.getElementById('termsCheck').checked;
+            if(!termsChecked) {
+                alert("Veuillez accepter les clauses de prestation en bas de page.");
+                return;
+            }
+
+            const form = document.getElementById('briefForm');
+            const formData = new FormData(form);
+            let summary = "📜 RECAPITULATIF DE COMMANDE ET BRIEF CRÉATIF\n";
+            summary += "------------------------------------------\n\n";
+            
+            summary += `👤 CLIENT : ${formData.get('company')}\n`;
+            summary += `📁 PROJET : ${formData.get('project_name')}\n`;
+            summary += `💳 TARIF CONVENU : ${formData.get('price') || 'À définir'}\n\n`;
+            
+            summary += `📌 CONTENU DU VISUEL :\n`;
+            summary += `- ACCROCHE : ${formData.get('headlines')}\n`;
+            summary += `- TEXTE : ${formData.get('body_text')}\n`;
+            summary += `- CONTACTS : ${formData.get('contact_info')}\n\n`;
+            
+            const assets = Array.from(form.querySelectorAll('input[name="assets"]:checked')).map(el => el.value);
+            summary += `📎 ÉLÉMENTS FOURNIS : ${assets.join(', ') || 'Aucun spécifié'}\n\n`;
+            
+            summary += `⚠️ CLAUSES CONTRACTUELLES VALIDEES :\n`;
+            summary += `- Acompte de 50% au démarrage.\n`;
+            summary += `- Reliquat de 50% à la livraison.\n`;
+            summary += `- Maximum de 2 séries de retouches incluses.\n`;
+            summary += `- Livraison après paiement complet.\n\n`;
+            
+            summary += `✅ Accord donné le : ${new Date().toLocaleDateString('fr-FR')}`;
+
+            document.getElementById('summaryContent').textContent = summary;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('summaryContent').textContent;
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            const btn = event.target;
+            btn.textContent = "Copié dans le presse-papier !";
+            btn.classList.replace('bg-blue-600', 'bg-green-600');
+            
+            setTimeout(() => {
+                btn.textContent = "Copier le Brief Officiel";
+                btn.classList.replace('bg-green-600', 'bg-blue-600');
+                closeModal();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
